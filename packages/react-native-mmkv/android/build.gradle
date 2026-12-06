@@ -126,6 +126,9 @@ android {
 
   sourceSets {
     main {
+      // AGP 9's built-in Kotlin only compiles kotlin.srcDirs, not the extra java.srcDirs
+      // that NitroMmkv+autolinking.gradle adds for the Nitrogen-generated Kotlin files.
+      kotlin.srcDirs += ["${project.projectDir}/../nitrogen/generated/android/kotlin"]
       if (isNewArchitectureEnabled()) {
         java.srcDirs += [
           // React Codegen files
