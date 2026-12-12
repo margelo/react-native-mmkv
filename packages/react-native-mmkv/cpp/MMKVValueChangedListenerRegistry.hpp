@@ -5,9 +5,16 @@
 //  Created by Marc Rousavy on 21.08.2025.
 //
 
+#pragma once
+
 #include "MMKVTypes.hpp"
 #include <atomic>
+#include <cstddef>
+#include <functional>
+#include <mutex>
+#include <string>
 #include <unordered_map>
+#include <vector>
 
 namespace margelo::nitro::mmkv {
 
@@ -37,6 +44,7 @@ public:
 
 private:
   static std::atomic<ListenerID> _listenersCounter;
+  static std::mutex _listenersMutex;
   static std::unordered_map<MMKVID, std::vector<ListenerSubscription>> _listeners;
 };
 
