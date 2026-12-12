@@ -84,7 +84,12 @@ double HybridMMKV::getByteSize() {
 }
 
 size_t HybridMMKV::getExternalMemorySize() noexcept {
-  return instance != nullptr ? instance->actualSize() : 0;
+  // MMKV instances are process-wide singletons backed by memory-mapped files
+  // owned by MMKV itself, not heap allocations owned by this HybridObject.
+  // Garbage-collecting a HybridMMKV wrapper does not free the mmap file, and
+  // reporting instance->actualSize() charges the entire file against Hermes's
+  // max heap size once per wrapper instance (causing OOM crashes).
+  return 0;
 }
 
 bool HybridMMKV::getIsReadOnly() {
