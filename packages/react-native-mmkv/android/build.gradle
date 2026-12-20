@@ -19,7 +19,6 @@ def isNewArchitectureEnabled() {
 }
 
 apply plugin: "com.android.library"
-apply plugin: 'org.jetbrains.kotlin.android'
 apply from: '../nitrogen/generated/android/NitroMmkv+autolinking.gradle'
 apply from: "./fix-prefab.gradle"
 
