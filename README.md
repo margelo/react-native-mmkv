@@ -233,6 +233,17 @@ const otherStorage = createMMKV(...)
 const importedCount = storage.importAllFrom(otherStorage)
 ```
 
+### Reloading data changed outside your app
+
+If another process (for example an app extension or App Clip sharing the same App Group) changed the underlying storage file while your app was running, call `checkContentChanged()` to reload this instance's data if needed:
+
+```ts
+storage.checkContentChanged()
+const username = storage.getString('user.name')
+```
+
+Instances created with `createMMKV()` already call this automatically when the app returns to the foreground, so you only need to call it yourself if an external change may have happened while your app stayed in the foreground.
+
 ### Check if an MMKV instance exists
 
 To check if an MMKV instance exists, use `existsMMKV(...)`:
